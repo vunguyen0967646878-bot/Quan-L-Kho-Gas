@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b32">
+<title>Quản lý kho gas</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17231f;background:#f3f6f4}*{box-sizing:border-box}body{margin:0;padding:18px 14px 40px;max-width:760px;margin-inline:auto}.top{background:#123b32;color:white;padding:22px;border-radius:18px;margin-bottom:16px}.top h1{font-size:23px;margin:0 0 5px}.top p{margin:0;color:#c7ded5;font-size:13px}.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;border:1px solid #d5dfd9;background:white;color:#254238;border-radius:12px;padding:12px 6px;font-weight:700}.tabs button.active{background:#17634d;color:white;border-color:#17634d}.panel{background:white;border:1px solid #e1e9e4;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #193d2b0a}.panel h2{font-size:17px;margin:0 0 14px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stock{background:#f1f7f3;border-radius:13px;padding:14px}.stock strong{display:block;font-size:15px;margin-bottom:8px}.stock span{display:block;font-size:12px;color:#65766d}.stock b{font-size:25px;color:#155b43}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field input,.field select{width:100%;font:inherit;padding:12px;border:1px solid #cfdad3;border-radius:10px;background:white;color:#17231f}.qty{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;border:0;border-radius:11px;background:#17634d;color:white;padding:14px;font-size:15px;font-weight:750;margin-top:8px}.muted{color:#718078;font-size:13px}.record{border-top:1px solid #edf1ee;padding:12px 0}.record:first-of-type{border-top:0}.recordhead{display:flex;justify-content:space-between;gap:8px}.record strong{font-size:14px}.record small{color:#738078}.actions{display:flex;gap:8px;margin-top:9px}.actions button{border:1px solid #d6e0da;background:#f8faf8;padding:7px 12px;border-radius:8px;color:#244b3b}.actions .del{color:#a33;border-color:#ead6d6}.empty{text-align:center;padding:24px;color:#77847c}.toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:#153f32;color:#fff;padding:15px 22px;border-radius:12px;box-shadow:0 8px 30px #0003;z-index:5;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}@media(max-width:390px){body{padding-inline:10px}.top{padding:18px}.stock{padding:11px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>QUẢN LÝ KHO GAS</h1><p>Theo dõi số lượng bình gas đầy và vỏ bình</p></header>
+<nav class="tabs"><button class="active" data-tab="stock">KHO GAS</button><button data-tab="entry">NHẬP TỒN</button><button data-tab="history">LỊCH SỬ</button></nav>
+<main>
+<section id="stock" class="view">
+<div class="panel"><h2>Tồn kho hiện tại</h2><div class="cards" id="stockCards"></div></div>
+<p class="muted">Số tồn được tính từ các phiếu nhập tồn đã lưu trên thiết bị này.</p>
+</section>
+<section id="entry" class="view" hidden>
+<div class="panel"><h2 id="formTitle">Ghi nhận nhập tồn</h2>
+<form id="entryForm">
+<div class="field"><label for="product">Loại gas</label><select id="product"><option>H-GAS 12KG</option><option>GAS MINI</option></select></div>
+<div class="qty"><div class="field"><label for="full">Bình gas đầy</label><input id="full" type="number" min="0" step="1" value="0" inputmode="numeric" required></div><div class="field"><label for="empty">Vỏ bình</label><input id="empty" type="number" min="0" step="1" value="0" inputmode="numeric" required></div></div>
+<div class="field"><label for="date">Ngày giờ nhập</label><input id="date" type="datetime-local" required></div>
+<button class="primary" type="submit" id="saveBtn">LƯU NHẬP TỒN</button>
+<button type="button" id="cancelEdit" class="primary" style="background:#e9efeb;color:#284638" hidden>HỦY CHỈNH SỬA</button>
+</form></div>
+</section>
+<section id="history" class="view" hidden><div class="panel"><h2>Lịch sử nhập tồn</h2><div id="records"></div></div></section>
+</main><div class="toast" id="toast">Đã lưu thành công</div>
+<script>
+const KEY='quanLyKhoGas_records_v1';const products=['H-GAS 12KG','GAS MINI'];let records=load();let editing=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function fmtDate(s){return new Date(s).toLocaleString('vi-VN',{hour12:false})}
+function totals(){const out={};products.forEach(p=>out[p]={full:0,empty:0});records.forEach(r=>{if(out[r.product]){out[r.product].full+=Number(r.full);out[r.product].empty+=Number(r.empty)}});return out}
+function render(){const t=totals();document.getElementById('stockCards').innerHTML=products.map(p=>'<div class="stock"><strong>'+p+'</strong><span>Bình đầy</span><b>'+t[p].full+'</b><span>Vỏ bình</span><b>'+t[p].empty+'</b></div>').join('');
+const box=document.getElementById('records');const sorted=[...records].sort((a,b)=>b.date.localeCompare(a.date));box.innerHTML=sorted.length?sorted.map(r=>'<div class="record"><div class="recordhead"><strong>'+r.product+'</strong><small>'+fmtDate(r.date)+'</small></div><div class="muted">Bình đầy: <b>'+r.full+'</b> &nbsp;·&nbsp; Vỏ bình: <b>'+r.empty+'</b></div><div class="actions"><button onclick="editRecord(\''+r.id+'\')">Sửa</button><button class="del" onclick="deleteRecord(\''+r.id+'\')">Xóa</button></div></div>').join(''):'<div class="empty">Chưa có dữ liệu nhập tồn</div>'}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1100)}
+function setTab(name){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==name);document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name!=='entry'&&editing!==null)resetForm()}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+function resetForm(){editing=null;document.getElementById('entryForm').reset();document.getElementById('date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);document.getElementById('formTitle').textContent='Ghi nhận nhập tồn';document.getElementById('saveBtn').textContent='LƯU NHẬP TỒN';document.getElementById('cancelEdit').hidden=true}
+function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;editing=id;document.getElementById('product').value=r.product;document.getElementById('full').value=r.full;document.getElementById('empty').value=r.empty;document.getElementById('date').value=r.date;document.getElementById('formTitle').textContent='Chỉnh sửa phiếu nhập';document.getElementById('saveBtn').textContent='CẬP NHẬT';document.getElementById('cancelEdit').hidden=false;setTab('entry')}
+function deleteRecord(id){if(!confirm('Bạn có chắc muốn xóa phiếu nhập này?'))return;records=records.filter(x=>x.id!==id);persist();toast('Đã xóa phiếu nhập')}
+document.getElementById('cancelEdit').addEventListener('click',resetForm);
+document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();const full=Number(document.getElementById('full').value),empty=Number(document.getElementById('empty').value);if(!Number.isInteger(full)||!Number.isInteger(empty)||full<0||empty<0){alert('Vui lòng nhập số lượng nguyên không âm.');return}const r={id:editing||String(Date.now()),product:document.getElementById('product').value,full,empty,date:document.getElementById('date').value};if(editing!==null){records=records.map(x=>x.id===editing?r:x)}else records.push(r);persist();resetForm();setTab('stock');toast(editing!==null?'Đã cập nhật thành công':'Đã lưu thành công')});
+document.getElementById('date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);render();
+</script>
+</body></html>
