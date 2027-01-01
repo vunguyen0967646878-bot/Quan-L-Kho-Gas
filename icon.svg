@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#123b32"/><path d="M190 90h132v42H190zM160 150h192v250H160z" rx="28" fill="#e8f2ec"/><path d="M190 205h132M190 260h132M190 315h132" stroke="#21845f" stroke-width="20" stroke-linecap="round"/><circle cx="256" cy="175" r="14" fill="#21845f"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#16a5e8"/><stop offset="1" stop-color="#0876bd"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#e9dfc9"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffd477"/><stop offset="1" stop-color="#c8792d"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="#123b32"/><rect x="22" y="22" width="468" height="468" rx="98" fill="url(#bg)"/>
+<path d="M135 175C72 144 86 73 120 72c32 0 43 59 74 79M377 175c63-31 49-102 15-103-32 0-43 59-74 79" fill="#a66b37" stroke="#75431f" stroke-width="13" stroke-linecap="round"/>
+<path d="M125 190c-48-48-82-6-53 44 19 33 48 45 77 33M387 190c48-48 82-6 53 44-19 33-48 45-77 33" fill="#f8e9d8" stroke="#d5bda0" stroke-width="10"/>
+<path d="M152 159Q256 93 360 159l28 154q-9 95-132 103-123-8-132-103z" fill="url(#w)" stroke="#d7c9b5" stroke-width="8"/>
+<ellipse cx="202" cy="246" rx="27" ry="34" fill="#4a3327"/><ellipse cx="310" cy="246" rx="27" ry="34" fill="#4a3327"/><circle cx="210" cy="237" r="8" fill="white"/><circle cx="318" cy="237" r="8" fill="white"/>
+<path d="M229 293q27-19 54 0l-27 25z" fill="#e58f83"/><path d="M256 317v19m-22 1q22 18 44 0" fill="none" stroke="#755040" stroke-width="8" stroke-linecap="round"/>
+<path d="M233 351q23 23 46 0l-23 42z" fill="#eee1ce"/>
+<rect x="57" y="393" width="398" height="84" rx="22" fill="url(#wood)" stroke="#9b5c28" stroke-width="8"/>
+<text x="256" y="448" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="bold" fill="#58351d">QUẢN LÝ KHO</text>
+</svg>
