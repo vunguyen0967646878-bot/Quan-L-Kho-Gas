@@ -1,6 +1,6 @@
 {
-  "name": "Quản Lý Kho Gas",
-  "short_name": "Kho Gas",
+  "name": "Quản Lý Kho",
+  "short_name": "Quản Lý Kho",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
